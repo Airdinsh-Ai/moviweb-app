@@ -1,0 +1,5 @@
+Anleitung/
+.venv/
+__pycache__/
+.env
+github_url

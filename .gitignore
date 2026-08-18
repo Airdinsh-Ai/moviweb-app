@@ -3,3 +3,4 @@ Anleitung/
 __pycache__/
 .env
 github_url
+data/*.db

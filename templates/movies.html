@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<a href="{{ url_for('index') }}">&larr; Back to Users</a>
+<h1>Movies</h1>
+
+<ul class="movie-list">
+    {% for movie in movies %}
+        <li class="movie-entry">
+            {% if movie.poster_url %}
+                <img src="{{ movie.poster_url }}" alt="Poster of {{ movie.name }}" width="80">
+            {% endif %}
+            <strong>{{ movie.name }}</strong> ({{ movie.year }}) &mdash; {{ movie.director }}
+
+            <form action="{{ url_for('update_movie', user_id=user_id, movie_id=movie.id) }}" method="post">
+                <input type="text" name="title" placeholder="New title" required>
+                <button type="submit">Update Title</button>
+            </form>
+
+            <form action="{{ url_for('delete_movie', user_id=user_id, movie_id=movie.id) }}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    {% endfor %}
+</ul>
+
+<h2>Add New Movie</h2>
+<form action="{{ url_for('add_movie', user_id=user_id) }}" method="post">
+    <input type="text" name="title" placeholder="Movie title" required>
+    <input type="text" name="director" placeholder="Director" required>
+    <input type="number" name="year" placeholder="Year" required>
+    <input type="text" name="poster_url" placeholder="Poster URL">
+    <button type="submit">Add Movie</button>
+</form>
+
+{% endblock %}
